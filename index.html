@@ -340,8 +340,11 @@ var WORKS=[
  {k:"video",t:"Video Promosi Produk",d:"Video iklan singkat untuk media sosial.",img:"",l:"",m:["ph:Video 1","ph:Video 2"],c:"#3df5d2,#0d9488"},
  {k:"desain",t:"Branding & Logo",d:"Identitas visual: logo, warna, dan panduan penggunaan.",img:"",l:"",m:["ph:Desain 1","ph:Desain 2","ph:Desain 3"],c:"#34d399,#115e59"},
  {k:"desain",t:"Poster & Banner",d:"Poster, spanduk, dan materi promosi.",img:"",l:"",m:["ph:Poster 1","ph:Poster 2"],c:"#22d3ee,#0f766e"},
- {k:"web",t:"Website Perusahaan",d:"Website company profile dengan desain custom.",img:"",l:"",m:["ph:Beranda","ph:Halaman Layanan","ph:Kontak"],c:"#2dd4bf,#164e63"},
- {k:"web",t:"Blog & Landing Page",d:"Template Blogger dan landing page cepat.",img:"",l:"",m:["ph:Tampilan 1"],c:"#5eead4,#047857"},
+ {k:"web",t:"Aero Global Farmatindo",d:"Website resmi aeroglobalfarmatindo.com.",img:"https://s.wordpress.com/mshots/v1/https%3A%2F%2Faeroglobalfarmatindo.com?w=800&h=600",l:"https://aeroglobalfarmatindo.com",m:["web:https://aeroglobalfarmatindo.com"],c:"#2dd4bf,#164e63"},
+ {k:"web",t:"Muzma Gallery",d:"Website resmi muzmagallery.com.",img:"https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmuzmagallery.com?w=800&h=600",l:"https://muzmagallery.com",m:["web:https://muzmagallery.com"],c:"#5eead4,#047857"},
+ {k:"web",t:"Ansor Mijen",d:"Website resmi ansormijen.or.id.",img:"https://s.wordpress.com/mshots/v1/https%3A%2F%2Fansormijen.or.id?w=800&h=600",l:"https://ansormijen.or.id",m:["web:https://ansormijen.or.id"],c:"#14b8a6,#0e7490"},
+ {k:"web",t:"Farraz Kreasindo",d:"Website resmi farrazkreasindo.com.",img:"https://s.wordpress.com/mshots/v1/https%3A%2F%2Ffarrazkreasindo.com?w=800&h=600",l:"https://farrazkreasindo.com",m:["web:https://farrazkreasindo.com"],c:"#06b6d4,#134e4a"},
+ {k:"web",t:"Bimbel Pandu",d:"Website resmi bimbelpandu.com.",img:"https://s.wordpress.com/mshots/v1/https%3A%2F%2Fbimbelpandu.com?w=800&h=600",l:"https://bimbelpandu.com",m:["web:https://bimbelpandu.com"],c:"#34d399,#115e59"},
  {k:"app",t:"Aplikasi Android Custom",d:"Aplikasi sesuai kebutuhan kerja klien.",img:"",l:"",m:["ph:Layar 1","ph:Layar 2","ph:Layar 3"],c:"#06b6d4,#134e4a"},
  {k:"ai",t:"Karya AI Creator",d:"Gambar dan video hasil olahan AI.",img:"",l:"",m:["ph:Karya AI 1","ph:Karya AI 2"],c:"#7df9ff,#0d9488"}
 ];
@@ -366,7 +369,7 @@ var grid=$("#grid");
 WORKS.forEach(function(w,i){
   var a=document.createElement("div");a.className="w rv";a.dataset.k=w.k;a.dataset.i=i;a.tabIndex=0;a.setAttribute("role","button");a.setAttribute("aria-label","Buka "+w.t);
   var cs=w.c.split(",");
-  a.innerHTML=(w.img?'<img src="'+w.img+'" alt="'+w.t+'" loading="lazy">':'<div class="bg" style="background:linear-gradient(135deg,'+cs[0]+','+cs[1]+')"></div>')+
+  a.innerHTML=(w.img?'<img src="'+w.img+'" alt="'+w.t+'" loading="lazy" onerror="this.outerHTML=\'<div class=bg style=background:linear-gradient(135deg,'+cs[0]+','+cs[1]+')></div>\'">':'<div class="bg" style="background:linear-gradient(135deg,'+cs[0]+','+cs[1]+')"></div>')+
    (w.k=="video"?'<span class="pl glass">▶</span>':'')+'<div class="t glass"><small class="mono">'+LBL[w.k]+'</small><h3>'+w.t+'</h3></div>';
   grid.appendChild(a);
 });
